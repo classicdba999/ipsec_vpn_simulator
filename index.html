@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>IPsec VPN Simulator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              cyber: {
+                900: '#0f172a',
+                800: '#1e293b',
+                700: '#334155',
+                500: '#3b82f6',
+                400: '#60a5fa',
+                accent: '#10b981',
+                error: '#ef4444',
+              }
+            },
+            fontFamily: {
+              mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', "Liberation Mono", "Courier New", 'monospace'],
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      /* Custom animations for packets */
+      @keyframes travel-right {
+        0% { left: 15%; opacity: 0; transform: scale(0.5); }
+        10% { opacity: 1; transform: scale(1); }
+        90% { opacity: 1; transform: scale(1); }
+        100% { left: 85%; opacity: 0; transform: scale(0.5); }
+      }
+      @keyframes travel-left {
+        0% { left: 85%; opacity: 0; transform: scale(0.5); }
+        10% { opacity: 1; transform: scale(1); }
+        90% { opacity: 1; transform: scale(1); }
+        100% { left: 15%; opacity: 0; transform: scale(0.5); }
+      }
+      
+      /* Continuous Data Flow */
+      @keyframes flow-data {
+        0% { left: 10%; opacity: 0; }
+        10% { opacity: 1; }
+        90% { opacity: 1; }
+        100% { left: 90%; opacity: 0; }
+      }
+
+      /* Lock/Unlock Transition Simulation */
+      @keyframes lock-effect {
+        0% { transform: scale(1); filter: brightness(1); }
+        25% { transform: scale(1.2); filter: brightness(1.5); } /* Entering Tunnel */
+        50% { transform: scale(1); }
+        100% { transform: scale(1); }
+      }
+
+      .animate-packet-right {
+        animation: travel-right 2.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+      }
+      .animate-packet-left {
+        animation: travel-left 2.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+      }
+      
+      .animate-flow-1 { animation: flow-data 3s linear infinite; animation-delay: 0s; }
+      .animate-flow-2 { animation: flow-data 3s linear infinite; animation-delay: 1s; }
+      .animate-flow-3 { animation: flow-data 3s linear infinite; animation-delay: 2s; }
+      
+      .tunnel-glow {
+        filter: drop-shadow(0 0 8px rgba(59, 130, 246, 0.5));
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.30.0",
+    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.555.0"
+  }
+}
+</script>
+</head>
+  <body class="bg-slate-950 text-slate-100 h-screen overflow-hidden">
+    <div id="root"></div>
+  </body>
+</html>

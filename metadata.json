@@ -1,0 +1,5 @@
+{
+  "name": "IPsec VPN Sim",
+  "description": "An interactive educational simulator for IPsec VPN negotiations. Learn Phase 1/Phase 2 setups, troubleshoot mismatches, and consult an AI Network Engineer for guidance.",
+  "requestFramePermissions": []
+}
